@@ -10,10 +10,17 @@ export const validateSignup = (
   const { name, email, password } = req.body;
 
   if (typeof name !== "string" || !name.trim())
+    return sendValidationError(res, authMessages.ERROR.NAME_REQUIRED);
+
+  const normalizedName = name.trim();
+
+  if (normalizedName.length > 50)
+    return sendValidationError(res, authMessages.ERROR.NAME_TOO_LONG);
+
+  if ((normalizedName.match(/\p{L}/gu)?.length ?? 0) < 2)
     return sendValidationError(res, authMessages.ERROR.INVALID_NAME);
 
-  if (name.trim().length > 50)
-    return sendValidationError(res, authMessages.ERROR.NAME_TOO_LONG);
+  req.body.name = normalizedName;
 
   if (!email)
     return sendValidationError(res, authMessages.ERROR.EMAIL_REQUIRED);
