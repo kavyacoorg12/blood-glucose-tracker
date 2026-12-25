@@ -28,6 +28,6 @@ export const appConfig = {
   },
 
   db: {
-    url: required("POSTGRE_URI", process.env.POSTGRE_URI),
+    url: required("DATABASE_URL", process.env.DATABASE_URL),
   },
 };
