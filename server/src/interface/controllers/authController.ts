@@ -1,11 +1,11 @@
 import { Request, Response } from "express";
 import { ILoginUseCase } from "../../application/interface/ILoginUseCase";
-import { ISignUpUseCase } from "../../application/interface/ISignupUseCase";
 import { authMessages } from "../../shared/constant/authMessage";
 import { HttpStatus } from "../../shared/enum/httpStatus";
 import { AuthRequest } from "../middleware/authenticateMiddleware";
-import { IGetCurrentUserUseCase } from "../../application/interface/ICurrentUserUseCase";
+import { IGetCurrentUserUseCase } from "../../application/interface/IGetCurrentUserUseCase";
 import { appConfig } from "../../infrastructure/config/config";
+import { ISignUpUseCase } from "../../application/interface/ISignupUseCase";
 
 export class AuthController {
   constructor(

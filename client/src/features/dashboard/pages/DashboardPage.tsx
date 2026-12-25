@@ -6,6 +6,7 @@ import { ReadingList } from '../../readings/components/ReadingList'
 import { ReadingSummaryCards } from '../../readings/components/ReadingSummaryCards'
 import { useReadings } from '../../readings/hooks/useReadings'
 import { ReportSummaries } from '../../reports/components/ReportSummaries'
+import { useReports } from '../../reports/hooks/useReports'
 import { formatReadingDate, localDateString } from '../../../utils/dates'
 import type { IUserDto } from '../../../types/dtos/user'
 import type { ICreateReadingInput, IReadingDto } from '../../../types/dtos/reading'
@@ -21,6 +22,7 @@ export function DashboardPage() {
   const [notice, setNotice] = useState('')
   const [actionError, setActionError] = useState('')
   const { readings, allReadings, isLoading, error, refresh, createReading, updateReading, deleteReading } = useReadings(selectedDate)
+  const { daily, monthToDate, previousMonth, isLoading: isReportLoading, error: reportError, refresh: refreshReports } = useReports(selectedDate)
 
   const displayedReadings = readingView === 'all-readings' ? allReadings : readings
 
@@ -46,6 +48,7 @@ export function DashboardPage() {
       await createReading(input)
       setNotice('Reading added.')
     }
+    refreshReports()
     setSelectedDate(input.date)
     setActionError('')
   }
@@ -55,6 +58,7 @@ export function DashboardPage() {
     setNotice('')
     try {
       await deleteReading(readingId)
+      refreshReports()
       setNotice('Reading deleted.')
     } catch (caught: unknown) {
       setActionError(caught instanceof Error ? caught.message : 'Could not delete this reading. Please try again.')
@@ -86,7 +90,7 @@ export function DashboardPage() {
             <p className="mt-0.5 text-sm text-slate-500">{selectedDateLabel}</p>
           </div>
         </div>
-        <div className="mt-4"><ReadingSummaryCards /></div>
+        <div className="mt-4"><ReadingSummaryCards summary={daily?.summary ?? null} isLoading={isReportLoading} error={reportError} /></div>
 
         <section className="mt-8" aria-labelledby="readings-heading">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -133,7 +137,7 @@ export function DashboardPage() {
           )}
         </section>
 
-        <ReportSummaries />
+        <ReportSummaries monthToDate={monthToDate} previousMonth={previousMonth} isLoading={isReportLoading} error={reportError} />
 
       </div>
 

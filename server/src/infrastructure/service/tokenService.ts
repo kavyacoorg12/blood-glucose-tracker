@@ -12,10 +12,25 @@ export class JwtTokenService implements ITokenService {
   validateAccessToken(
     token: string,
   ): { userId: string; email: string; exp: number } | null {
-    return jwt.verify(token, appConfig.jwt.accessTokenSecret) as {
-      userId: string;
-      email: string;
-      exp: number;
-    };
+    try {
+      const payload = jwt.verify(token, appConfig.jwt.accessTokenSecret);
+      if (
+        typeof payload !== "object" ||
+        payload === null ||
+        typeof payload.userId !== "string" ||
+        typeof payload.email !== "string" ||
+        typeof payload.exp !== "number"
+      ) {
+        return null;
+      }
+
+      return {
+        userId: payload.userId,
+        email: payload.email,
+        exp: payload.exp,
+      };
+    } catch {
+      return null;
+    }
   }
 }

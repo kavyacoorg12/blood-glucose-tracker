@@ -6,12 +6,14 @@ import authRoutes from "./src/interface/routes/authRoutes";
 import { errorHandler } from "./src/interface/middleware/errorHandling";
 import cookieParser from "cookie-parser";
 import readingRoutes from'./src/interface/routes/readingRoutes'
+import reportRoutes from './src/interface/routes/reportRoutes'
 
 app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes)
 app.use("/api/readings", readingRoutes);
+app.use("/api/reports", reportRoutes);
 
 app.use(errorHandler)
 

@@ -13,7 +13,7 @@ import {
 
 import { readingMessages } from "../../shared/constant/readingMessage";
 import { AuthRequest } from "../middleware/authenticateMiddleware";
-import { IGetReadingsByDateUseCase } from "../../application/interface/reading/IGetReadingByDateUseCase";
+import { IGetReadingsByDateUseCase } from "../../application/interface/reading/IGetReadingsByDateUseCase";
 
 export class ReadingController {
   constructor(
@@ -42,13 +42,15 @@ export class ReadingController {
   };
 
   updateReading = async (req: AuthRequest, res: Response): Promise<void> => {
+    const input = { ...req.body } as IUpdateReadingDto;
+    if (input.date !== undefined) {
+      input.date = new Date(`${input.date}T00:00:00.000Z`);
+    }
+
     const result = await this._updateReadingUseCase.execute({
       userId: req.userId!,
       readingId: String(req.params.readingId),
-       input: {
-      ...req.body,
-      date:new Date(`${req.body.date}T00:00:00.000Z`),
-    } as ICreateReadingDto,
+      input,
     });
 
     res.status(HttpStatus.OK).json({

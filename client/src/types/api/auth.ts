@@ -14,5 +14,5 @@ export interface ILoginRequest {
 
 export type ISignupResponse = BackendResponse;
 export type ILoginResponse = BackendResponse<IUserDto>;
-export type ICurrentUserResponse = BackendResponse<{ userId: string }>;
+export type ICurrentUserResponse = BackendResponse<{ user: IUserDto }>;
 export type ILogoutResponse = BackendResponse;

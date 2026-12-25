@@ -5,6 +5,8 @@ export const readingMessages = {
     DELETED: "Reading deleted successfully",
     FETCHED: "Reading details fetched successfully",
     FETCHED_ALL: "Readings fetched successfully",
+    DAILY_REPORT_FETCHED:"Daily report fetched successfully",
+    MONTHLY_REPORT_FETCHED: "Monthly report fetched successfully"
   },
 
   ERROR: {
@@ -14,7 +16,6 @@ export const readingMessages = {
     DATE_REQUIRED: "Date is required",
     INVALID_DATE: "Please enter a valid date",
     FUTURE_DATE: "Reading date cannot be in the future",
-
     TIME_SLOT_REQUIRED: "Time slot is required",
     INVALID_TIME_SLOT: "Please select a valid time slot",
 

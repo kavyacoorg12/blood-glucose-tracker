@@ -1,22 +1,9 @@
 import { Request, Response, NextFunction } from "express";
 import { TimeSlot } from "../../domain/enum/reading";
 import { readingMessages } from "../../shared/constant/readingMessage";
-import { sendValidationError } from "../utils/validationError";
+import { isValidDate, sendValidationError } from "../utils/validationError";
 
-const isValidDate = (date: string): boolean => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return false;
-  }
 
-  const [year, month, day] = date.split("-").map(Number);
-  const parsedDate = new Date(Date.UTC(year, month - 1, day));
-
-  return (
-    parsedDate.getUTCFullYear() === year &&
-    parsedDate.getUTCMonth() === month - 1 &&
-    parsedDate.getUTCDate() === day
-  );
-};
 
 export const validateCreateReading = (
   req: Request,

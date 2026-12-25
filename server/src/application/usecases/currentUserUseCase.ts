@@ -2,7 +2,7 @@ import { AppError } from "../../domain/errors/appError";
 import { IUserRepository } from "../../domain/repositoryInterface/IUserRepository";
 import { authMessages } from "../../shared/constant/authMessage";
 import { HttpStatus } from "../../shared/enum/httpStatus";
-import { IGetCurrentUserUseCase } from "../interface/ICurrentUserUseCase";
+import { IGetCurrentUserUseCase } from "../interface/IGetCurrentUserUseCase";
 import { ICurrentUserResponse } from "../interfaceType/userType";
 import { toCurrentUserOutputDto } from "../mapper/userMapper";
 

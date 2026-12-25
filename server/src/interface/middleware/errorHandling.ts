@@ -6,8 +6,10 @@ export function errorHandler(
   err: unknown,
   req: Request,
   res: Response,
-  next: NextFunction,
+  _next: NextFunction,
 ): void {
+  void _next;
+
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
       success: false,
@@ -32,6 +34,4 @@ export function errorHandler(
     success: false,
     message: generalMessages.ERROR.INTERNAL_SERVER_ERROR,
   });
-  next();
-  return;
 }

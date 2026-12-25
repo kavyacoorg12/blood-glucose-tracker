@@ -18,7 +18,7 @@ export class ReadingRepository implements IReadingRepository {
       },
     });
 
-    return this.map(result);
+    return this._map(result);
   }
 
   async findById(readingId: string, userId: string): Promise<GlucoseReading | null> {
@@ -26,7 +26,7 @@ export class ReadingRepository implements IReadingRepository {
       where: { readingId, userId },
     });
 
-    return result ? this.map(result) : null;
+    return result ? this._map(result) : null;
   }
 
   async findByDate(userId: string, date: Date): Promise<GlucoseReading[]> {
@@ -35,7 +35,7 @@ export class ReadingRepository implements IReadingRepository {
       orderBy: { timeSlot: "asc" },
     });
 
-    return results.map((result) => this.map(result));
+    return results.map((result) => this._map(result));
   }
 
   async findAllByUser(userId: string): Promise<GlucoseReading[]> {
@@ -44,7 +44,7 @@ export class ReadingRepository implements IReadingRepository {
       orderBy: { date: "desc" },
     });
 
-    return results.map((result) => this.map(result));
+    return results.map((result) => this._map(result));
   }
 
   async update(
@@ -62,7 +62,7 @@ export class ReadingRepository implements IReadingRepository {
       },
     });
 
-    return this.map(result);
+    return this._map(result);
   }
 
   async delete(readingId: string, userId: string): Promise<void> {
@@ -91,8 +91,27 @@ export class ReadingRepository implements IReadingRepository {
 
     return result !== null;
   }
+async findByDateRange(
+  userId: string,
+  startDate: Date,
+  endDate: Date,
+): Promise<GlucoseReading[]> {
+  const readings = await prisma.reading.findMany({
+    where: {
+      userId,
+      date: {
+        gte: startDate,
+        lte: endDate,
+      },
+    },
+    orderBy: {
+      date: "asc",
+    },
+  });
 
-  private map(result: PrismaReading): GlucoseReading{
+  return readings.map((reading) => this._map(reading));
+}
+  private _map(result: PrismaReading): GlucoseReading {
     return {
       readingId: result.readingId,
       userId: result.userId,

@@ -41,9 +41,9 @@ export function DashboardHeader() {
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="ml-auto inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-200 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
+          className="ml-auto inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#172554] bg-[#172554] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1e3a8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
         >
-          {isLoggingOut && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-700/30 border-t-emerald-700" />}
+          {isLoggingOut && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
           {isLoggingOut ? 'Logging out…' : 'Log out'}
         </button>
       </header>

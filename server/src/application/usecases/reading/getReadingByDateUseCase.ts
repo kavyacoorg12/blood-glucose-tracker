@@ -1,5 +1,5 @@
 import { IReadingRepository } from "../../../domain/repositoryInterface/IReadingRepository";
-import { IGetReadingsByDateUseCase } from "../../interface/reading/IGetReadingByDateUseCase";
+import { IGetReadingsByDateUseCase } from "../../interface/reading/IGetReadingsByDateUseCase";
 import {
   IGetReadingsByDateRequest,
   IGetReadingsByDateResponse,
