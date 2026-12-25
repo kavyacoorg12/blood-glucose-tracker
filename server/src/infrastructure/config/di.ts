@@ -1,5 +1,5 @@
 import { GetCurrentUserUseCase } from "../../application/usecases/currentUserUseCase";
-import { LoginUseCase } from "../../application/usecases/loginUsecase";
+import { LoginUseCase } from "../../application/usecases/loginUseCase";
 import { CreateReadingUseCase } from "../../application/usecases/reading/createReadingUseCase";
 import { DeleteReadingUseCase } from "../../application/usecases/reading/deleteReadingUseCase";
 import { GetAllReadingsUseCase } from "../../application/usecases/reading/getAllReadingsUseCase";
@@ -8,7 +8,7 @@ import { GetReadingUseCase } from "../../application/usecases/reading/getReading
 import { UpdateReadingUseCase } from "../../application/usecases/reading/updateReadingUseCase";
 import { GetDailyReportUseCase } from "../../application/usecases/report/getDailyReportUseCase";
 import { GetMonthlyReportUseCase } from "../../application/usecases/report/getMonthlyReportUseCase";
-import { SignupUseCase } from "../../application/usecases/signupUsecase";
+import { SignupUseCase } from "../../application/usecases/signupUseCase";
 import { AuthController } from "../../interface/controllers/authController";
 import { ReadingController } from "../../interface/controllers/readingController";
 import { ReportController } from "../../interface/controllers/reportController";
