@@ -6,7 +6,7 @@ export class JwtTokenService implements ITokenService {
   constructor() {}
   generateAccessToken(userId: string, email: string): string {
     return jwt.sign({ userId, email }, appConfig.jwt.accessTokenSecret, {
-      expiresIn: appConfig.jwt.accessTokenExpireTime * 60,
+      expiresIn: appConfig.jwt.accessTokenExpireTime,
     });
   }
   validateAccessToken(

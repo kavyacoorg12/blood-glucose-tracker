@@ -1,6 +1,6 @@
 import { TimeSlot } from "../enum/reading";
 
-export interface Reading {
+export interface GlucoseReading {
   readingId: string;
   userId: string;
   date: Date;

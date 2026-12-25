@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { FRONTEND_ROUTES } from '../constants/frontendRoutes'
-import { DashboardPage } from '../features/auth/pages/DashboardPage'
+import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
 import { LoginPage } from '../features/auth/pages/LoginPage'
 import { SignupPage } from '../features/auth/pages/SignupPage'
 import { PublicRoutes } from './publicRoutes'

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
+import type { SignOptions } from "jsonwebtoken";
 
 function required(name: string, value?: string): string {
   if (!value) {
@@ -17,15 +18,21 @@ export const appConfig = {
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
   },
 
-  jwt: {
-    accessTokenSecret: required(
-      "ACCESS_TOKEN_SECRET",
-      process.env.ACCESS_TOKEN_SECRET,
-    ),
-    accessTokenExpireTime: Number(
-      required("ACCESS_TOKEN_EXPIRETIME", process.env.ACCESS_TOKEN_EXPIRETIME),
-    ),
-  },
+jwt: {
+  accessTokenSecret: required(
+    "ACCESS_TOKEN_SECRET",
+    process.env.ACCESS_TOKEN_SECRET,
+  ),
+  accessTokenExpireTime: required(
+    "ACCESS_TOKEN_EXPIRETIME",
+    process.env.ACCESS_TOKEN_EXPIRETIME,
+  )as NonNullable<SignOptions["expiresIn"]>,
+},
+cookie: {
+  expireDays: Number(
+    required("COOKIE_EXPIRE_DAYS", process.env.COOKIE_EXPIRE_DAYS),
+  ),
+},
 
   db: {
     url: required("DATABASE_URL", process.env.DATABASE_URL),

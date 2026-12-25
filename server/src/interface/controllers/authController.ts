@@ -5,12 +5,13 @@ import { authMessages } from "../../shared/constant/authMessage";
 import { HttpStatus } from "../../shared/enum/httpStatus";
 import { AuthRequest } from "../middleware/authenticateMiddleware";
 import { IGetCurrentUserUseCase } from "../../application/interface/ICurrentUserUseCase";
+import { appConfig } from "../../infrastructure/config/config";
 
 export class AuthController {
   constructor(
     private readonly _signupUseCase: ISignUpUseCase,
     private readonly _loginUseCase: ILoginUseCase,
-    private readonly _getCurrentUserUseCase:IGetCurrentUserUseCase
+    private readonly _getCurrentUserUseCase: IGetCurrentUserUseCase,
   ) {}
 
   signup = async (req: Request, res: Response): Promise<void> => {
@@ -29,7 +30,7 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
-      maxAge: 15 * 60 * 1000,
+      maxAge: appConfig.cookie.expireDays * 24 * 60 * 60 * 1000,
     });
 
     res.status(HttpStatus.OK).json({
@@ -53,12 +54,12 @@ export class AuthController {
   };
 
   currentUser = async (req: AuthRequest, res: Response): Promise<void> => {
-  const user = await this._getCurrentUserUseCase.execute(req.userId!);
+    const user = await this._getCurrentUserUseCase.execute(req.userId!);
 
-  res.status(HttpStatus.OK).json({
-    success: true,
-    message:authMessages.SUCCESS.CURRENT_USER ,
-    data: user,
-  });
-};
+    res.status(HttpStatus.OK).json({
+      success: true,
+      message: authMessages.SUCCESS.CURRENT_USER,
+      data: user,
+    });
+  };
 }
