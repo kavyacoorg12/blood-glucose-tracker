@@ -63,6 +63,23 @@ docker compose --env-file .env.docker up --build -d
 | Frontend | http://localhost:5173 |
 | Backend | http://localhost:3030 |
 
+**5. Seed demo data**
+
+Run the following command to create the demo user and sample glucose readings:
+
+```bash
+docker compose --env-file .env.docker exec server npm run seed
+```
+
+**Demo login credentials**
+
+| Field | Value |
+|---|---|
+| Email | `demo@sweety.com` |
+| Password | `Demo@123` |
+
+The seed script creates 16 sample readings across two dates in the previous month and two dates in the current month. Running it again updates the existing demo records.
+
 **Stop the containers**
 
 ```bash
@@ -116,6 +133,14 @@ From the `client` directory:
 npm run dev
 ```
 
+**6. Seed demo data**
+
+From the `server` directory:
+
+```bash
+npm run seed
+```
+
 > **Note:** The current Vite API proxy targets the Docker service hostname `server`. For local development outside Docker, change the proxy target to `http://localhost:3030`.
 
 ---
@@ -143,6 +168,8 @@ npm run dev
 
 The frontend does not require environment variables.
 
+---
+
 ## API Overview
 
 All API endpoints are mounted under `/api`.
@@ -155,6 +182,8 @@ All API endpoints are mounted under `/api`.
 
 Reading and report endpoints require authentication.
 
+---
+
 ## Available Scripts
 
 **Backend (`server/`)**
@@ -165,6 +194,7 @@ Reading and report endpoints require authentication.
 | `npm start` | Start server |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check TypeScript types |
+| `npm run seed` | Create demo user and sample readings |
 
 **Frontend (`client/`)**
 

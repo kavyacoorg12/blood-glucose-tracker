@@ -8,6 +8,7 @@
     "postinstall": "prisma skills sync || exit 0",
     "dev": "eslint . && nodemon --watch src --ext ts --exec tsx src/server.ts",
     "start": "eslint . && tsx src/server.ts",
+    "seed": "tsx prisma/seed.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"

@@ -4,3 +4,5 @@
 **/.env
 **/.env.*
 !/.env.docker.example
+!.env.example
+!server/.env.example
